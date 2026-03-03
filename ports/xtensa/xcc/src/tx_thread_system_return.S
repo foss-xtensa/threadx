@@ -88,7 +88,12 @@ _tx_thread_system_return:
 #ifdef TX_ENABLE_EXECUTION_CHANGE_NOTIFY
     /* Call the thread exit function to indicate the thread is no longer executing. */
 #ifdef __XTENSA_CALL0_ABI__
+    /* Preserve a0 across the call. */
+#if !XCHAL_HAVE_XEA3
+    s32i    a0, sp, 0
+#endif
     call0   _tx_execution_thread_exit
+    l32i    a0, sp, 0
 #else
     call8   _tx_execution_thread_exit
 #endif
